@@ -18,6 +18,9 @@ func InputReader() ([]string, error) {
 		lines = append(lines, scanner.Text())
 	}
 
-	file.Close()
+	err = file.Close()
+	if err != nil {
+		return nil, fmt.Errorf("error closing input file: %w", err)
+	}
 	return lines, nil
 }
